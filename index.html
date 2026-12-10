@@ -1377,6 +1377,20 @@ html.js .rv{opacity:1;transform:none;transition:none}
 </div>
 </section>
 
+<aside class="self-ad-222" style="max-width:680px;margin:32px auto;padding:24px 20px;border:1px solid #d8cfc0;border-radius:12px;background:#faf7f1;font-family:'Noto Sans JP',sans-serif;color:#2b2620;">
+  <p style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#8a7a5c;">222工房｜道場・運営者向け集客支援</p>
+  <h3 style="margin:0 0 10px;font-size:20px;line-height:1.5;">道場のホームページ、作ります。</h3>
+  <p style="margin:0 0 14px;font-size:14px;line-height:1.9;">
+    施術歴30年のセラピストが、同業者のために作るホームページ制作と集客支援。
+    道場の紹介から体験・見学の案内まで、現場の目線で対応します。
+    「作りたいけど手が回らない」を、まるごとお手伝いします。
+  </p>
+  <p style="margin:0 0 16px;font-size:13px;line-height:1.8;color:#5c5344;">
+    ホームページ制作 ¥50,000〜／SEO初期設計 ¥20,000／LINE公式設定 ¥13,000（いずれも税込・ココナラ受付）
+  </p>
+  <a href="https://coconala.com/services/4502132" target="_blank" rel="noopener" data-self-ad="services" data-outbound="self-ad" data-ad="self_ad_services" style="display:inline-block;padding:12px 28px;border-radius:999px;background:#2b2620;color:#faf7f1;font-size:14px;text-decoration:none;">サービスを見る</a>
+</aside>
+
 <!-- ===== characters ===== -->
 <section class="alt" id="characters">
 <div class="wrap">
@@ -13959,6 +13973,20 @@ setupToggle("footerReadingToggle", "footerReadingLinks", "読み物一覧", "読
 <script>
 (function(){
   document.addEventListener('click', function(e){
+    var ad = e.target && e.target.closest ? e.target.closest('a[data-outbound="self-ad"]') : null;
+    if (ad) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'outbound_click', {
+          site_id: 'bujutsu-portal',
+          link_url: ad.href,
+          link_type: 'self_ad',
+          ad_id: ad.getAttribute('data-ad') || '',
+          page_path: location.pathname,
+          transport_type: 'beacon'
+        });
+      }
+      return;
+    }
     var a = e.target && e.target.closest ? e.target.closest('a[data-outbound="dojo"]') : null;
     if (!a) return;
     if (typeof window.gtag !== 'function') return;
