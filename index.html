@@ -12317,6 +12317,14 @@ html.js .rv{opacity:1;transform:none;transition:none}
 </div>
 </section>
 
+<aside class="promo-gfj" style="max-width:680px;margin:32px auto;padding:24px 20px;border:1px solid #d8cfc0;border-radius:12px;background:#faf7f1;font-family:'Noto Sans JP',sans-serif;color:#2b2620;">
+  <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;border:1px solid #c9bfa8;border-radius:3px;font-size:11px;letter-spacing:.12em;color:#8a7a5c;">広告</span></p>
+  <a href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan" style="display:block;max-width:400px;margin:0 0 12px;"><img src="https://i.ytimg.com/vi/ZQB-b2bOrsk/hqdefault.jpg" alt="女子格闘アニメ『GIRLS FIGHT JAPAN』第1話の予告サムネイル" loading="lazy" style="display:block;width:100%;height:auto;border-radius:6px;"></a>
+  <h3 style="margin:0 0 8px;font-size:18px;line-height:1.5;"><a href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan" style="color:#2b2620;text-decoration:none;">女子格闘アニメ『GIRLS FIGHT JAPAN』第1話「言えない正拳」近日公開</a></h3>
+  <p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#5c5344;">女子格闘技を題材にしたアニメの予告編が公開されています。</p>
+  <a href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan" style="display:inline-block;padding:12px 28px;border-radius:999px;background:#bc3517;color:#faf7f1;font-size:14px;text-decoration:none;">YouTubeで予告を見る</a>
+</aside>
+
 </main>
 
 <footer>
@@ -14397,6 +14405,20 @@ setupToggle("footerReadingToggle", "footerReadingLinks", "読み物一覧", "読
 <script>
 (function(){
   document.addEventListener('click', function(e){
+    var promo = e.target && e.target.closest ? e.target.closest('a[data-outbound="promo"]') : null;
+    if (promo) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'outbound_click', {
+          site_id: 'bujutsu-portal',
+          link_url: promo.href,
+          link_type: 'promo',
+          ad_id: promo.getAttribute('data-ad') || '',
+          page_path: location.pathname,
+          transport_type: 'beacon'
+        });
+      }
+      return;
+    }
     var ad = e.target && e.target.closest ? e.target.closest('a[data-outbound="self-ad"]') : null;
     if (ad) {
       if (typeof window.gtag === 'function') {
@@ -14509,6 +14531,14 @@ setupToggle("footerReadingToggle", "footerReadingLinks", "読み物一覧", "読
 .article-end-module .aem-text{margin:0 0 8px;font-size:.88rem;color:#453e33;line-height:1.7}
 .article-end-module .aem-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
 .article-end-module .aem-links a{font-size:.88rem;color:#bc3517}
+.article-end-module .aem-promo{margin-top:14px;padding-top:12px;border-top:1px solid #e0d8c6}
+.article-end-module .aem-promo-label{display:inline-block;margin:0 0 8px;padding:1px 8px;border:1px solid #c9bfa8;border-radius:3px;font-size:.68rem;letter-spacing:.12em;color:#8a7a5c}
+.article-end-module .aem-promo-thumb{display:block;max-width:320px}
+.article-end-module .aem-promo-thumb img{display:block;width:100%;height:auto;border-radius:4px}
+.article-end-module .aem-promo-title{margin:8px 0 6px;font-size:.95rem;font-weight:700;line-height:1.6}
+.article-end-module .aem-promo-title a{color:#211c15;text-decoration:none}
+.article-end-module .aem-promo-btnwrap{margin:10px 0 0}
+.article-end-module .aem-promo-btn{display:inline-block;padding:10px 22px;border-radius:999px;background:#bc3517;color:#fff;font-size:.88rem;text-decoration:none}
 </style>
 <script>
 (function(){
@@ -14532,6 +14562,7 @@ setupToggle("footerReadingToggle", "footerReadingLinks", "読み物一覧", "読
     }
     html += '<div class="aem-goods"><p class="aem-head">まるまる道場グッズ</p><p class="aem-text">案内役は武術どうぶつ「まるまる道場」。キャラクターグッズをSUZURIで販売中です。</p><p class="aem-links"><a href="#goods">グッズ案内を見る</a><a href="https://suzuri.jp/222chara" target="_blank" rel="noopener">SUZURIショップへ →</a></p></div>';
     html += '<div class="aem-gear"><p class="aem-head">道具そろえ</p><p class="aem-text">稽古着や道具の選び方・そろえ方は、こちらの記事にまとめています。</p><p class="aem-links"><a href="#reading-gear-guide">稽古着と道具の基礎知識</a><a href="#reading-starter-set">初心者の道具そろえ</a></p></div>';
+    html += '<div class="aem-promo"><p class="aem-promo-label">広告</p><a class="aem-promo-thumb" href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan"><img src="https://i.ytimg.com/vi/ZQB-b2bOrsk/hqdefault.jpg" alt="女子格闘アニメ『GIRLS FIGHT JAPAN』第1話の予告サムネイル" loading="lazy"></a><p class="aem-promo-title"><a href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan">女子格闘アニメ『GIRLS FIGHT JAPAN』第1話「言えない正拳」近日公開</a></p><p class="aem-text">女子格闘技を題材にしたアニメの予告編が公開されています。</p><p class="aem-promo-btnwrap"><a class="aem-promo-btn" href="https://youtu.be/ZQB-b2bOrsk" target="_blank" rel="noopener" data-outbound="promo" data-ad="girls_fight_japan">YouTubeで予告を見る</a></p></div>';
     var box = document.createElement('aside');
     box.className = 'article-end-module';
     box.innerHTML = html;
